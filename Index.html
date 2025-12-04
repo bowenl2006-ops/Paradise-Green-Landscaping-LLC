@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paradise Green Landscaping LLC | Phoenix, AZ</title>
+  <meta name="description" content="Paradise Green Landscaping LLC provides professional desert landscaping, lawn care, and yard cleanups in Phoenix, AZ.">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f4f7f3;
+      color: #111827;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      background: rgba(244, 247, 243, 0.96);
+      border-bottom: 1px solid rgba(16, 185, 129, 0.18);
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      color: #047857;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.3rem;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      opacity: 0.8;
+      font-weight: 500;
+      transition: opacity 0.15s ease, color 0.15s ease;
+    }
+
+    nav a:hover {
+      opacity: 1;
+      color: #059669;
+    }
+
+    .btn-primary {
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #22c55e, #0f766e);
+      color: white;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(4, 120, 87, 0.35);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(4, 120, 87, 0.45);
+      filter: brightness(1.03);
+    }
+
+    .btn-outline {
+      padding: 0.45rem 1.05rem;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 118, 110, 0.55);
+      background: white;
+      color: #065f46;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-outline:hover {
+      background: #ecfdf5;
+      border-color: #047857;
+      color: #047857;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+      gap: 2.3rem;
+      align-items: center;
+      padding: 2.2rem 0 3rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      background: #ecfdf5;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.95;
+      margin-bottom: 1rem;
+      color: #047857;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 0.9rem;
+      color: #064e3b;
+    }
+
+    .hero-title span {
+      color: #16a34a;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      max-width: 440px;
+      color: #4b5563;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-note {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .hero-image-wrapper {
+      border-radius: 1.4rem;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.3);
+      border: 1px solid rgba(15, 118, 110, 0.3);
+    }
+
+    .hero-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* Sections */
+    section {
+      padding: 2.5rem 0 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      color: #064e3b;
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      color: #6b7280;
+      max-width: 430px;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.3rem;
+    }
+
+    .card {
+      padding: 1.2rem 1.3rem;
+      border-radius: 1.1rem;
+      background: white;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      font-size: 0.9rem;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.05);
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+      color: #065f46;
+    }
+
+    .card p {
+      color: #4b5563;
+      margin-bottom: 0.4rem;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      margin-top: 0.35rem;
+      color: #6b7280;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .gallery-item {
+      border-radius: 1rem;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+    }
+
+    .gallery-item img {
+      display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      left: 0.7rem;
+      bottom: 0.7rem;
+      background: rgba(15, 23, 42, 0.68);
+      color: #f9fafb;
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+
+    /* Contact */
+    .contact {
+      margin-top: 2.5rem;
+      padding: 1.8rem 1.6rem;
+      border-radius: 1.3rem;
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .contact-text {
+      max-width: 430px;
+      font-size: 0.95rem;
+      color: #064e3b;
+    }
+
+    .contact-text h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .contact-text p {
+      color: #166534;
+      font-size: 0.9rem;
+    }
+
+    .contact-details {
+      font-size: 0.9rem;
+      color: #065f46;
+      margin-top: 0.7rem;
+    }
+
+    .contact-details div {
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      max-width: 420px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      padding: 0.6rem 0.8rem;
+      border-radius: 0.8rem;
+      border: 1px solid rgba(22, 163, 74, 0.5);
+      background: white;
+      color: #111827;
+      font-size: 0.85rem;
+      min-width: 220px;
+      outline: none;
+    }
+
+    .contact-form textarea {
+      min-height: 80px;
+      resize: vertical;
+      flex: 1 1 100%;
+    }
+
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder {
+      color: #9ca3af;
+    }
+
+    footer {
+      padding: 2rem 1.5rem 1rem;
+      font-size: 0.8rem;
+      text-align: center;
+      color: #6b7280;
+    }
+
+    /* Responsive */
+    @media (max-width: 830px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .contact {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo">Paradise Green Landscaping LLC</div>
+      <nav>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        Call for a Free Quote
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="hero-badge">
+          <div class="dot"></div>
+          <span>Desert-friendly landscaping • Phoenix, AZ</span>
+        </div>
+
+        <h1 class="hero-title">
+          Turning Arizona yards into <span>paradise.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Paradise Green Landscaping LLC creates clean, colorful, and low-maintenance landscapes throughout Phoenix.
+          From lush lawns to desert rock designs, we’ll keep your property looking its best.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="window.location.href='tel:+16024211175'">
+            Call Now: (602) 421-1175
+          </button>
+          <button class="btn-outline" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})">
+            View Our Work
+          </button>
+        </div>
+
+        <p class="hero-note">
+          Weekly maintenance • One-time cleanups • Custom designs
+        </p>
+      </div>
+
+      <div class="hero-image-wrapper">
+        <!-- Use the nice paver entry or backyard shot here -->
+        <img src="photo1.jpg" alt="Beautifully maintained paver walkway and entry landscaping">
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Landscaping & yard services</h2>
+          <p class="section-sub">
+            Full-service care for Phoenix yards, from desert xeriscape to green lawns. We work with homes,
+            rentals, and small commercial properties.
+          </p>
+        </div>
+      </div>
+
+      <div class="section-grid">
+        <div class="card">
+          <h3>Landscape maintenance</h3>
+          <p>Regular visits to keep your yard neat and healthy: blowing, trimming, weed control, and general cleanups.</p>
+          <span class="pill">Weekly • Bi-weekly • Monthly</span>
+        </div>
+
+        <div class="card">
+          <h3>Desert & rock design</h3>
+          <p>Gravel, boulders, and desert plants arranged for a clean, low-water landscape that fits Arizona’s climate.</p>
+          <span class="pill">Xeriscape specialists</span>
+        </div>
+
+        <div class="card">
+          <h3>Lawn care & renovation</h3>
+          <p>Grass mowing, edging, fertilizing, and overseeding to keep your lawn green and inviting.</p>
+          <span class="pill">Front & back yards</span>
+        </div>
+
+        <div class="card">
+          <h3>Planting & seasonal color</h3>
+          <p>Flowers, shrubs, and accent plants that bring life and color to planters, entries, and patios.</p>
+          <span class="pill">Planters • Beds • Pots</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Recent work</h2>
+          <p class="section-sub">
+            Real projects completed by Paradise Green Landscaping LLC. Use this space to show the variety of yards you care for.
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="photo3.jpg" alt="Backyard patio with colorful flowers and yellow flowering tree">
+          <div class="gallery-caption">Backyard patio & flowering trees</div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="photo5.jpg" alt="Large green front lawn with clean edges and desert plants">
+          <div class="gallery-caption">Green lawn & crisp edging</div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="photo6.jpg" alt="Desert gravel front yard with rock and cactus design">
+          <div class="gallery-caption">Low-water desert front yard</div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="photo7.jpg" alt="Sculpted desert shrubs and boulders in rock landscape">
+          <div class="gallery-caption">Sculpted shrubs & boulders</div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="photo2.jpg" alt="Round planter full of colorful flowers">
+          <div class="gallery-caption">Seasonal flower planters</div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="photo4.jpg" alt="Palm trees and lush greenery around backyard gazebo">
+          <div class="gallery-caption">Resort-style palm backyard</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+      <div class="contact-text">
+        <h2>Get a free estimate</h2>
+        <p>
+          Tell us a little about your property and what you’d like done. We’ll visit your home or review photos
+          and provide a clear, no-pressure quote.
+        </p>
+
+        <div class="contact-details">
+          <div><strong>Business:</strong> Paradise Green Landscaping LLC</div>
+          <div><strong>Phone:</strong> <a href="tel:+16024211175">(602) 421-1175</a></div>
+          <div><strong>Address:</strong> 3346 W Monterosa St, Phoenix, AZ 85017</div>
+          <div><strong>Service Area:</strong> Phoenix and surrounding communities</div>
+        </div>
+      </div>
+
+      <form class="contact-form" onsubmit="event.preventDefault(); alert('This is a demo form. Ask your web developer to connect it to your email or CRM.');">
+        <input type="text" name="name" placeholder="Your name" required />
+        <input type="tel" name="phone" placeholder="Phone number" required />
+        <input type="text" name="city" placeholder="City / neighborhood" />
+        <textarea name="message" placeholder="Tell us what you need (maintenance, cleanup, design, etc.)" required></textarea>
+        <button class="btn-primary" type="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Paradise Green Landscaping LLC • Phoenix, AZ
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
